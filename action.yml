@@ -1,16 +1,16 @@
-name: 'CodeLogic Send Build Info'
-description: 'Send git build information from a GitHub workflow to your CodeLogic server.'
+name: 'Lineai Send Build Info'
+description: 'Send git build information from a GitHub workflow to your Lineai server.'
 
 branding:
   icon: 'share-2'
   color: 'blue'
 
 inputs:
-  codelogic_host:
-    description: 'The host address of the CodeLogic instance without the "/codelogic/ui/" part.'
+  lineai_host:
+    description: 'The host address of the Lineai instance without the "/codelogic/ui/" part.'
     required: true
   agent_uuid:
-    description: 'The UUID of the Agent in CodeLogic.'
+    description: 'The UUID of the Agent in Lineai.'
     required: true
   agent_password:
     description: 'The password for the agent.'
@@ -20,17 +20,17 @@ inputs:
     default: '/github/workspace'
     required: false
   pipeline_system:
-    description: 'The CI/CD pipeline system name reported to CodeLogic (e.g. GitHub Actions, Jenkins).'
+    description: 'The CI/CD pipeline system name reported to Lineai (e.g. GitHub Actions, Jenkins).'
     default: 'GitHub Actions'
     required: false
   job_name:
-    description: 'The job or workflow name reported to CodeLogic (e.g. github.workflow).'
+    description: 'The job or workflow name reported to Lineai (e.g. github.workflow).'
     required: false
   build_number:
-    description: 'The build number reported to CodeLogic (e.g. github.run_number).'
+    description: 'The build number reported to Lineai (e.g. github.run_number).'
     required: false
   build_status:
-    description: 'The build status reported to CodeLogic (e.g. job.status).'
+    description: 'The build status reported to Lineai (e.g. job.status).'
     required: false
   log_file:
     description: 'Absolute path to a build log file inside the container (e.g. /github/workspace/build.log).'
@@ -56,7 +56,7 @@ inputs:
 
 runs:
   using: 'docker'
-  image: docker://public.ecr.aws/codelogic.com/codelogic_send-build-info:latest
+  image: docker://lineaipublic.azurecr.io/lineai_send-build-info:latest
   args: [
     "send_build_info",
     "--path=${{ inputs.scan_path }}",
@@ -72,6 +72,8 @@ runs:
     "${{ inputs.verbose == 'true' && '--verbose' || '' }}"
   ]
   env:
-    CODELOGIC_HOST: ${{ inputs.codelogic_host }}
+    # Agent images still read CODELOGIC_HOST; also export LINEAI_HOST for newer tooling.
+    CODELOGIC_HOST: ${{ inputs.lineai_host }}
+    LINEAI_HOST: ${{ inputs.lineai_host }}
     AGENT_UUID: ${{ inputs.agent_uuid }}
     AGENT_PASSWORD: ${{ inputs.agent_password }}
