@@ -69,7 +69,7 @@ Capture build output to a file under the workspace, then pass it to the action:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `lineai_host` | String | The host address of the Lineai instance without the `/codelogic/ui/` part. |
+| `lineai_host` | String | The host address of the Lineai instance (e.g. https://mycompany.app.lineai.net), with no path suffix — the agent appends the API mount point (/api) itself. |
 | `agent_uuid` | String | The UUID of the Agent in Lineai. |
 | `agent_password` | String | The password for the agent. |
 | `scan_path` | String | Absolute path to the Git repository root inside the container. Defaults to `/github/workspace`. |
